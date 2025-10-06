@@ -1,16 +1,17 @@
 package br.com.senai.jandira.ds1t.jokenpo.model;
 
-import br.com.senai.jandira.ds1t.jokenpo.JokenpoApp;
-
 import java.util.Random;
 import java.util.Scanner;
 
 public class Jokenpo {
     int jogadaPlayer;
     int jogadaMaquina;
-    int isVencedorPlayer;
+    boolean isVencedorPlayer;
+    boolean isEmpate;
     String recomecoPartida;
-    String vencedor;
+    String resultadoFinal;
+    String jogadaPlayerString;
+    String jogadaMaquinaString;
 
     public  void escolherJogadaDoPlayer(){
         Scanner leitor = new Scanner(System.in);
@@ -19,51 +20,18 @@ public class Jokenpo {
         System.out.println("(1) pedra");
         System.out.println("(2) papel");
         System.out.println("(3) tesoura");
-        System.out.println("----------------------------------------------------------------------------");
 
+        System.out.println();
         System.out.print("Digite a sua escolha: ");
         jogadaPlayer = leitor.nextInt();
 
-        escolherJogadaDaMaquina();
 
-    }
-
-    public void escolherJogadaDaMaquina(){
-        Random aleatorio = new Random();
-
-        jogadaMaquina = aleatorio.nextInt(3) + 1;
-
-        definirVencedor();
-    }
-
-    public void definirVencedor(){
-        if (jogadaPlayer == 1 && jogadaMaquina == 1){
-            isVencedorPlayer = 1;
-        } else if (jogadaPlayer == 1 && jogadaMaquina == 2) {
-            isVencedorPlayer = 2;
-        } else if (jogadaPlayer == 1 && jogadaMaquina == 3) {
-            isVencedorPlayer = 3;
-        } else if (jogadaPlayer == 2 && jogadaMaquina == 1) {
-            isVencedorPlayer = 3;
-        } else if (jogadaPlayer == 2 && jogadaMaquina == 2) {
-            isVencedorPlayer = 1;
-        } else if (jogadaPlayer == 2 && jogadaMaquina == 3) {
-            isVencedorPlayer = 2;
-        } else if (jogadaPlayer == 3 && jogadaMaquina == 1) {
-            isVencedorPlayer = 2;
-        } else if (jogadaPlayer == 3 && jogadaMaquina == 2) {
-            isVencedorPlayer = 3;
-        }else if (jogadaPlayer == 3 && jogadaMaquina == 3){
-            isVencedorPlayer = 1;
+        if (jogadaPlayer > 3 || jogadaPlayer < 1){
+            System.out.println();
+            System.out.println("Faça uma escolha válida, por favor!");
+            System.out.println();
+            escolherJogadaDoPlayer();
         }
-
-        mostrarVencedor();
-    }
-
-    public void mostrarVencedor(){
-        String jogadaPlayerString;
-        String jogadaMaquinaString;
-
 
         if (jogadaPlayer == 1){
             jogadaPlayerString = "Pedra";
@@ -73,6 +41,14 @@ public class Jokenpo {
             jogadaPlayerString = "Tesoura";
         }
 
+        escolherJogadaDaMaquina();
+    }
+
+    public void escolherJogadaDaMaquina(){
+        Random aleatorio = new Random();
+
+        jogadaMaquina = aleatorio.nextInt(3) + 1;
+
         if (jogadaMaquina == 1){
             jogadaMaquinaString = "Pedra";
         } else if (jogadaMaquina == 2) {
@@ -80,20 +56,63 @@ public class Jokenpo {
         }else {
             jogadaMaquinaString = "Tesoura";
         }
-        System.out.println("Sua escolha: " + jogadaPlayerString);
-        System.out.println("Escolha da máquina: " + jogadaMaquinaString);
 
-        if (isVencedorPlayer == 1) {
-            vencedor = "Empate";
-        }else if (isVencedorPlayer == 3) {
-            vencedor = "Venceu";
-        } else if (isVencedorPlayer == 2){
-            vencedor = "Perdeu";
+        definirVencedor();
+    }
+
+    public void definirVencedor(){
+        if (jogadaPlayer == 1 && jogadaMaquina == 1){
+            isVencedorPlayer = false;
+            isEmpate = true;
+        } else if (jogadaPlayer == 1 && jogadaMaquina == 2) {
+            isVencedorPlayer = false;
+            isEmpate = false;
+        } else if (jogadaPlayer == 1 && jogadaMaquina == 3) {
+            isVencedorPlayer = true;
+            isEmpate = false;
+        } else if (jogadaPlayer == 2 && jogadaMaquina == 1) {
+            isVencedorPlayer = true;
+            isEmpate = false;
+        } else if (jogadaPlayer == 2 && jogadaMaquina == 2) {
+            isVencedorPlayer = false;
+            isEmpate = true;
+        } else if (jogadaPlayer == 2 && jogadaMaquina == 3) {
+            isVencedorPlayer = false;
+            isEmpate = false;
+        } else if (jogadaPlayer == 3 && jogadaMaquina == 1) {
+            isVencedorPlayer = false;
+            isEmpate = false;
+        } else if (jogadaPlayer == 3 && jogadaMaquina == 2) {
+            isVencedorPlayer = true;
+            isEmpate = false;
+        }else if (jogadaPlayer == 3 && jogadaMaquina == 3){
+            isVencedorPlayer = false;
+            isEmpate = true;
+        }
+
+        mostrarVencedor();
+    }
+
+    public void mostrarVencedor(){
+
+        System.out.println("----------------------------------------------------------------------------");
+        System.out.println();
+        System.out.println("A sua escolha foi: " + jogadaPlayerString);
+        System.out.println("A escolha da máquina foi: " + jogadaMaquinaString);
+
+        System.out.println();
+
+        if (isEmpate) {
+            resultadoFinal = "VOCÊS EMPATARAM -_-";
+        }else if (isVencedorPlayer) {
+            resultadoFinal = "PARABÊNS PELA VITÓRIA! :)";
+        } else if (!isVencedorPlayer){
+            resultadoFinal = "VOCÊ PERDEU! :(";
         }else{
             reiniciarPartida();
         }
 
-        System.out.println(vencedor);
+        System.out.println("                        >>> " + resultadoFinal + " <<<");
 
         reiniciarPartida();
     }
@@ -101,13 +120,26 @@ public class Jokenpo {
     public void reiniciarPartida(){
         Scanner leitor = new Scanner(System.in);
 
-        System.out.println("Reinciar a partida? (s/n)");
+        System.out.println("----------------------------------------------------------------------------");
+
+        System.out.println();
+
+        System.out.println("Gostaria de jogar novamente? (s/n)");
         recomecoPartida = leitor.nextLine();
+
+        System.out.println("----------------------------------------------------------------------------");
+        System.out.println();
 
         if (recomecoPartida.equals("s") || recomecoPartida.equals("S")){
             escolherJogadaDoPlayer();
         }else if (recomecoPartida.equals("n") || recomecoPartida.equals("N")){
-            System.out.println("Obrigado por jogar");
+            System.out.println("Muito obrigado por jogar! Volte sempre :)");
+        }else {
+            System.out.println();
+            System.out.println("Faça uma escolha válida, por favor!");
+            System.out.println();
+
+            reiniciarPartida();
         }
     }
 }
