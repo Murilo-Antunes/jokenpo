@@ -34,8 +34,10 @@ public class Jokenpo {
 
 
         if (jogadaPlayer > 3 || jogadaPlayer < 1){
+            System.out.println("----------------------------------------------------------------------------");
             System.out.println();
             System.out.println("Faça uma escolha válida, por favor!");
+            System.out.println("----------------------------------------------------------------------------");
             System.out.println();
             escolherJogadaDoPlayer();
         }
@@ -140,9 +142,7 @@ public class Jokenpo {
         }else if (recomecoPartida.equals("n") || recomecoPartida.equals("N")){
             System.out.println("Muito obrigado por jogar! Volte sempre :)");
         }else {
-            System.out.println();
             System.out.println("Faça uma escolha válida, por favor!");
-            System.out.println();
 
             reiniciarPartida();
         }
