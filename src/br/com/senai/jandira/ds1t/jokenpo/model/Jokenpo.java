@@ -13,7 +13,14 @@ public class Jokenpo {
     String jogadaPlayerString;
     String jogadaMaquinaString;
 
-    public  void escolherJogadaDoPlayer(){
+    //CORES
+    String resetarCor = "\u001B[0m";
+    String vermelho = "\u001B[31m";
+    String verde = "\u001B[32m";
+    String amarelo = "\u001B[33m";
+    String negrito = "\u001B[1m";
+
+    public void escolherJogadaDoPlayer(){
         Scanner leitor = new Scanner(System.in);
 
         System.out.println("escolha uma opção:");
@@ -34,11 +41,11 @@ public class Jokenpo {
         }
 
         if (jogadaPlayer == 1){
-            jogadaPlayerString = "Pedra";
+            jogadaPlayerString = verde + "Pedra" + resetarCor;
         } else if (jogadaPlayer == 2) {
-            jogadaPlayerString = "Papel";
+            jogadaPlayerString = verde + "Papel" + resetarCor;
         }else {
-            jogadaPlayerString = "Tesoura";
+            jogadaPlayerString = verde + "Tesoura" + resetarCor;
         }
 
         escolherJogadaDaMaquina();
@@ -50,11 +57,11 @@ public class Jokenpo {
         jogadaMaquina = aleatorio.nextInt(3) + 1;
 
         if (jogadaMaquina == 1){
-            jogadaMaquinaString = "Pedra";
+            jogadaMaquinaString = vermelho + "Pedra" + resetarCor;
         } else if (jogadaMaquina == 2) {
-            jogadaMaquinaString = "Papel";
+            jogadaMaquinaString = vermelho + "Papel" + resetarCor;
         }else {
-            jogadaMaquinaString = "Tesoura";
+            jogadaMaquinaString =  vermelho + "Tesoura" + resetarCor;
         }
 
         definirVencedor();
@@ -103,13 +110,11 @@ public class Jokenpo {
         System.out.println();
 
         if (isEmpate) {
-            resultadoFinal = "VOCÊS EMPATARAM -_-";
+            resultadoFinal = amarelo + "VOCÊS EMPATARAM -_-" + resetarCor;
         }else if (isVencedorPlayer) {
-            resultadoFinal = "PARABÊNS PELA VITÓRIA! :)";
-        } else if (!isVencedorPlayer){
-            resultadoFinal = "VOCÊ PERDEU! :(";
-        }else{
-            reiniciarPartida();
+            resultadoFinal = verde + "PARABÊNS PELA VITÓRIA! :)" + resetarCor;
+        } else{
+            resultadoFinal = vermelho + "VOCÊ PERDEU! :(" + resetarCor;
         }
 
         System.out.println("                        >>> " + resultadoFinal + " <<<");
@@ -124,7 +129,7 @@ public class Jokenpo {
 
         System.out.println();
 
-        System.out.println("Gostaria de jogar novamente? (s/n)");
+        System.out.println(negrito + "Gostaria de jogar novamente? (s/n)");
         recomecoPartida = leitor.nextLine();
 
         System.out.println("----------------------------------------------------------------------------");
